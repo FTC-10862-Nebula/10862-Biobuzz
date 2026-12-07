@@ -1,13 +1,15 @@
 package org.firstinspires.ftc.teamcode.opmode;
 
 import com.acmerobotics.roadrunner.Pose2d;
-import com.acmerobotics.roadrunner.ftc.Actions;
+import com.acmerobotics.roadrunner.PoseVelocity2d;
+import com.acmerobotics.roadrunner.Vector2d;
+
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.MecanumDrive;
 
-@Autonomous
+@Autonomous(name = "BioBuzz Auto")
 public class BioBuzzAuto extends LinearOpMode {
 
     @Override
@@ -20,33 +22,37 @@ public class BioBuzzAuto extends LinearOpMode {
                 startPose
         );
 
-        telemetry.update();
+        // Movement power
+        double power = 0.2;
+
+        // Movement duration in milliseconds
+        long movementTime = 5000;
 
         waitForStart();
 
-        if (isStopRequested()) {
-            return;
+        if (isStopRequested()) return;
+
+        try {
+
+            // Move forward
+            drive.setDrivePowers(
+                    new PoseVelocity2d(
+                            new Vector2d(-power, 0),
+                            0
+                    )
+            );
+
+            sleep(movementTime);
+
+        } finally {
+
+            // Stop motors
+            drive.setDrivePowers(
+                    new PoseVelocity2d(
+                            new Vector2d(0, 0),
+                            0
+                    )
+            );
         }
-
-        Actions.runBlocking(
-                drive.actionBuilder(startPose)
-
-                        // Drive forward approximately 1 meter
-                        .lineToX(39.37)
-
-                        // Return approximately 1 meter
-                        .lineToX(0)
-
-                        .build()
-        );
-
-        drive.setDrivePowers(
-                new com.acmerobotics.roadrunner.PoseVelocity2d(
-                        new com.acmerobotics.roadrunner.Vector2d(0, 0),
-                        0
-                )
-        );
-
-        telemetry.update();
     }
 }

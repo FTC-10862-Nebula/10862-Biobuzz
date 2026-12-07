@@ -3,8 +3,6 @@ package org.firstinspires.ftc.teamcode.util;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import dalvik.bytecode.Opcodes;
-
 @TeleOp public class NebulaServoEx extends OpMode {
     NebulaServo bench = new NebulaServo();
     double leftTrigger, rightTrigger;

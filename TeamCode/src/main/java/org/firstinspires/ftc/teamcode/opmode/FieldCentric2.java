@@ -36,8 +36,8 @@ public class FieldCentric2 extends LinearOpMode {
         bR = hardwareMap.get(DcMotorEx.class, "bR");
 
         fL.setDirection(DcMotorSimple.Direction.REVERSE);
-        bL.setDirection(DcMotorSimple.Direction.FORWARD);
-        bR.setDirection(DcMotorSimple.Direction.REVERSE);
+        bL.setDirection(DcMotorSimple.Direction.REVERSE);
+        bR.setDirection(DcMotorSimple.Direction.FORWARD);
         fR.setDirection(DcMotorSimple.Direction.FORWARD);
 
         fL.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -59,16 +59,12 @@ public class FieldCentric2 extends LinearOpMode {
         intake = new Intake(hardwareMap);
         shooter = new Shooter(hardwareMap);
 
-        servoL = hardwareMap.get(Servo.class, "ServoL");
-        servoR = hardwareMap.get(Servo.class, "ServoR");
+        servoL = hardwareMap.get(Servo.class, "L-Flower");
+        servoR = hardwareMap.get(Servo.class, "R-Flower");
 
         servoL.setPosition(servoPosition);
         servoR.setPosition(servoPosition);
 
-        telemetry.addLine("Field Centric Ready");
-        telemetry.addLine("Gamepad 1: Drivetrain");
-        telemetry.addLine("Gamepad 2: Mechanisms");
-        telemetry.addLine("Press Options to reset heading");
         telemetry.update();
 
         waitForStart();

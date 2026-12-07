@@ -13,7 +13,7 @@ public class Intake {
 
     // Change a direction to REVERSE if that motor spins the wrong way.
     private static final DcMotorSimple.Direction INTAKE_L_DIRECTION =
-            DcMotorSimple.Direction.FORWARD;
+            DcMotorSimple.Direction.REVERSE;
     private static final DcMotorSimple.Direction INTAKE_R_DIRECTION =
             DcMotorSimple.Direction.FORWARD;
 

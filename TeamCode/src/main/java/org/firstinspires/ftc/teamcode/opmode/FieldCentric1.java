@@ -13,7 +13,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 
-@TeleOp(name = "Field Centric", group = "Nebula")
+@TeleOp
 public class FieldCentric1 extends LinearOpMode {
 
     private DcMotorEx fL, fR, bL, bR;
@@ -35,8 +35,8 @@ public class FieldCentric1 extends LinearOpMode {
         bR = hardwareMap.get(DcMotorEx.class, "bR");
 
         fL.setDirection(DcMotorSimple.Direction.REVERSE);
-        bL.setDirection(DcMotorSimple.Direction.FORWARD);
-        bR.setDirection(DcMotorSimple.Direction.REVERSE);
+        bL.setDirection(DcMotorSimple.Direction.REVERSE);
+        bR.setDirection(DcMotorSimple.Direction.FORWARD);
         fR.setDirection(DcMotorSimple.Direction.FORWARD);
 
         fL.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -58,15 +58,12 @@ public class FieldCentric1 extends LinearOpMode {
         intake = new Intake(hardwareMap);
         shooter = new Shooter(hardwareMap);
 
-        servoL = hardwareMap.get(Servo.class, "ServoL");
-        servoR = hardwareMap.get(Servo.class, "ServoR");
+        servoL = hardwareMap.get(Servo.class, "L-Flower");
+        servoR = hardwareMap.get(Servo.class, "R-Flower");
 
         servoL.setPosition(servoPosition);
         servoR.setPosition(servoPosition);
 
-        telemetry.addLine("Field Centric Ready");
-        telemetry.addLine("Using Gamepad 1");
-        telemetry.addLine("Press OPTIONS to reset heading");
         telemetry.update();
 
         waitForStart();
@@ -144,9 +141,6 @@ public class FieldCentric1 extends LinearOpMode {
             servoL.setPosition(servoPosition);
             servoR.setPosition(servoPosition);
 
-            telemetry.addData("Heading", Math.toDegrees(heading));
-            telemetry.addData("Servo Position", servoPosition);
-            telemetry.addData("Mode", "Field Centric");
             telemetry.update();
         }
 

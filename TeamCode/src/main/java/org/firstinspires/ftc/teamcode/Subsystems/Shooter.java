@@ -13,7 +13,7 @@ public class Shooter {
 
     // Change a direction to REVERSE if that motor spins the wrong way.
     private static final DcMotorSimple.Direction SHOOTER_L_DIRECTION =
-            DcMotorSimple.Direction.FORWARD;
+            DcMotorSimple.Direction.REVERSE;
     private static final DcMotorSimple.Direction SHOOTER_R_DIRECTION =
             DcMotorSimple.Direction.FORWARD;
 
@@ -36,11 +36,11 @@ public class Shooter {
     }
 
     public void shoot() {
-        setPower(1.0);
+        setPower(0.9);
     }
 
     public void reverse() {
-        setPower(-1.0);
+        setPower(-0.9);
     }
 
     public void stop() {

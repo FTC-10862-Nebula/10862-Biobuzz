@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 
-@TeleOp(name = "Drive Centric", group = "Nebula")
+@TeleOp
 public class DriveCentric1 extends LinearOpMode {
 
     private DcMotorEx fL, fR, bL, bR;
@@ -18,10 +18,14 @@ public class DriveCentric1 extends LinearOpMode {
 
     private Intake intake;
     private Shooter shooter;
-
     private double servoPosition = 0.5;
     private static final double SERVO_SPEED = 0.5;
 
+    private Servo servoH;
+
+    private double hoodPosition = 0.5;
+    private static final double HOOD_SPEED = 0.5;
+    private double hoodLastTime = 0;
     @Override
     public void runOpMode() {
 
@@ -31,8 +35,8 @@ public class DriveCentric1 extends LinearOpMode {
         bR = hardwareMap.get(DcMotorEx.class, "bR");
 
         fL.setDirection(DcMotorSimple.Direction.REVERSE);
-        bL.setDirection(DcMotorSimple.Direction.FORWARD);
-        bR.setDirection(DcMotorSimple.Direction.REVERSE);
+        bL.setDirection(DcMotorSimple.Direction.REVERSE);
+        bR.setDirection(DcMotorSimple.Direction.FORWARD);
         fR.setDirection(DcMotorSimple.Direction.FORWARD);
 
         fL.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -43,15 +47,14 @@ public class DriveCentric1 extends LinearOpMode {
         intake = new Intake(hardwareMap);
         shooter = new Shooter(hardwareMap);
 
-        servoL = hardwareMap.get(Servo.class, "ServoL");
-        servoR = hardwareMap.get(Servo.class, "ServoR");
+        servoL = hardwareMap.get(Servo.class, "servoL");
+        servoR = hardwareMap.get(Servo.class, "servoR");
+        servoH = hardwareMap.get(Servo.class, "Hood");
+        servoH.setDirection(Servo.Direction.FORWARD);
+        servoH.setPosition(hoodPosition);
 
         servoL.setPosition(servoPosition);
         servoR.setPosition(servoPosition);
-
-        telemetry.addLine("Drive Centric Ready");
-        telemetry.addLine("Using Gamepad 1");
-        telemetry.update();
 
         waitForStart();
 
@@ -60,7 +63,7 @@ public class DriveCentric1 extends LinearOpMode {
         while (opModeIsActive()) {
 
             // DRIVETRAIN
-            double y = -gamepad1.left_stick_y;
+            double y = gamepad1.left_stick_y;
             double x = gamepad1.left_stick_x;
             double turn = gamepad1.right_stick_x;
 
@@ -90,8 +93,27 @@ public class DriveCentric1 extends LinearOpMode {
             } else {
                 shooter.stop();
             }
+            //HOOD SERVO
 
-            // SERVOS
+            double hoodCurrentTime = getRuntime();
+            double hoodDeltaTime = hoodCurrentTime - hoodLastTime;
+            hoodLastTime = hoodCurrentTime;
+
+           // D-Pad LEFT = Move Hood UP
+            if (gamepad1.dpad_left) {
+                hoodPosition += HOOD_SPEED * hoodDeltaTime;
+            }
+
+           // D-Pad Left = Move Hood DOWN
+            if (gamepad1.dpad_right) {
+                hoodPosition -= HOOD_SPEED * hoodDeltaTime;
+            }
+
+            // Keep servo position within limits
+            hoodPosition = Math.max(0.0, Math.min(1.0, hoodPosition));
+
+            servoH.setPosition(hoodPosition);
+            //SERVO Flower
             double currentTime = getRuntime();
             double deltaTime = currentTime - lastTime;
             lastTime = currentTime;
@@ -106,18 +128,18 @@ public class DriveCentric1 extends LinearOpMode {
                         * gamepad1.left_trigger;
             }
 
+
             servoPosition = Math.max(0.0, Math.min(1.0, servoPosition));
 
             servoL.setPosition(servoPosition);
             servoR.setPosition(servoPosition);
-
-            telemetry.addData("Servo Position", servoPosition);
-            telemetry.addData("Mode", "Drive Centric");
-            telemetry.update();
+            servoR.setDirection(Servo.Direction.FORWARD);
+            servoL.setDirection(Servo.Direction.REVERSE);
         }
 
         stopRobot();
     }
+
 
     private void stopRobot() {
         fL.setPower(0);
@@ -128,3 +150,11 @@ public class DriveCentric1 extends LinearOpMode {
         shooter.stop();
     }
 }
+/*Current Controls
+Shooter= Left Bumper
+Intake= Right Bumper
+Outtake= D-pad down
+Flower= Right Trigger goes down and Left Trigger goes up
+Hood= D-pad Left and to go down is D-pad Right
+DriveTrain= X and Y values of JoySticks on Controller
+ */
